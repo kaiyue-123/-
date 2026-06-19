@@ -1,0 +1,17 @@
+[
+  {
+    "source": "H2O",
+    "target": "S2-",
+    "type": "causes"
+  },
+  {
+    "source": "PEO",
+    "target": "H2O",
+    "type": "amplify"
+  },
+  {
+    "source": "S2-",
+    "target": "P-O",
+    "type": "reaction"
+  }
+]

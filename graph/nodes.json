@@ -1,0 +1,27 @@
+[
+  {
+    "id": "H2O",
+    "label": "H2O",
+    "type": "species"
+  },
+  {
+    "id": "P-O",
+    "label": "P-O",
+    "type": "bond"
+  },
+  {
+    "id": "PEO",
+    "label": "PEO",
+    "type": "material"
+  },
+  {
+    "id": "S2-",
+    "label": "S2-",
+    "type": "species"
+  },
+  {
+    "id": "SEBS",
+    "label": "SEBS",
+    "type": "material"
+  }
+]

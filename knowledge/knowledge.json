@@ -1,0 +1,71 @@
+[
+  {
+    "id": "CHEM-001",
+    "type": "concept",
+    "title": "酸解离常数 Ka",
+    "category": "chemistry",
+    "tags": [
+      "Ka",
+      "acid-base",
+      "equilibrium"
+    ],
+    "summary": "Ka describes the equilibrium strength of acid dissociation in solution.",
+    "content": "Ka is the acid dissociation constant for HA <=> H+ + A-. A larger Ka indicates stronger acid dissociation under the specified conditions. In materials chemistry, acid-base equilibria can influence hydrolysis, ion transport, and degradation pathways.",
+    "relations": [
+      {
+        "source": "H2O",
+        "target": "S2-",
+        "type": "causes"
+      }
+    ],
+    "evidence_level": "reference",
+    "confidence": 0.9,
+    "updated": "2026-06-19"
+  },
+  {
+    "id": "MAT-001",
+    "type": "material",
+    "title": "PEO-LiTFSI 聚合物电解质",
+    "category": "polymer-electrolyte",
+    "tags": [
+      "PEO",
+      "LiTFSI",
+      "polymer electrolyte"
+    ],
+    "summary": "PEO-LiTFSI is a polymer electrolyte system where PEO coordinates lithium salt species and supports ion transport.",
+    "content": "PEO-LiTFSI polymer electrolytes use ether oxygen coordination in PEO to solvate lithium ions from LiTFSI. Water uptake or residual moisture can affect ionic transport, interfacial stability, and degradation behavior.",
+    "relations": [
+      {
+        "source": "PEO",
+        "target": "H2O",
+        "type": "amplify"
+      }
+    ],
+    "evidence_level": "literature",
+    "confidence": 0.82,
+    "updated": "2026-06-19"
+  },
+  {
+    "id": "FAIL-001",
+    "type": "failure_mode",
+    "title": "硫化物水解失效",
+    "category": "failure-analysis",
+    "tags": [
+      "sulfide",
+      "hydrolysis",
+      "failure"
+    ],
+    "summary": "Sulfide species can hydrolyze in the presence of water, driving chemical degradation and loss of material integrity.",
+    "content": "Sulfide-containing materials are sensitive to moisture. Hydrolysis reactions can consume sulfide species, generate corrosive or hazardous products, and damage P-O related network structures depending on composition and environment.",
+    "relations": [
+      {
+        "source": "S2-",
+        "target": "P-O",
+        "type": "reaction"
+      }
+    ],
+    "evidence_level": "mechanistic",
+    "confidence": 0.78,
+    "updated": "2026-06-19"
+  }
+]

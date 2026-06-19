@@ -1,0 +1,55 @@
+name: AKAS v2 Pipeline
+
+on:
+  push:
+    paths:
+      - "knowledge/**"
+      - "inbox/**"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Ingest inbox
+        run: python scripts/ingest.py
+
+      - name: Check duplicates
+        run: python scripts/dedup.py
+
+      - name: Update knowledge
+        run: python scripts/updater.py
+
+      - name: Build graph
+        run: python scripts/graph_builder.py
+
+      - name: Validate knowledge and graph
+        run: python scripts/validator.py
+
+      - name: Build web index
+        run: python scripts/build_web.py
+
+      - name: Commit generated changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add knowledge graph web task_queue.json
+          if git diff --cached --quiet; then
+            echo "No generated changes to commit."
+          else
+            git commit -m "chore: update AKAS generated artifacts"
+            git push
+          fi
