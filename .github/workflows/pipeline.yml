@@ -1,6 +1,7 @@
 name: AKAS v2 Pipeline
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - "knowledge/**"
@@ -42,14 +43,17 @@ jobs:
       - name: Build web index
         run: python scripts/build_web.py
 
+      - name: Archive processed inbox
+        run: python scripts/archive_inbox.py
+
       - name: Commit generated changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add knowledge graph web task_queue.json
+          git add archive graph inbox knowledge task_queue.json web
           if git diff --cached --quiet; then
             echo "No generated changes to commit."
           else
-            git commit -m "chore: update AKAS generated artifacts"
+            git commit -m "chore: update AKAS generated artifacts [skip ci]"
             git push
           fi
